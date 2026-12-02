@@ -22,7 +22,8 @@ const SITE = {
   since: 2011,
   rating: '4,9',
   ratingNum: '4.9',
-  reviews: 56,
+  reviews: 55,
+  sameAs: ['https://www.facebook.com/www.rijschool010.nl', 'https://www.instagram.com/rijschool010.nl/'],
   reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJH_Xj-F5NxEcRL7QnIA8WCWc',
   writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJH_Xj-F5NxEcRL7QnIA8WCWc',
   noindex: false, // live sinds 2026-11-10 (bedankt en 404 houden per pagina noindex)
@@ -586,6 +587,7 @@ const orgLd = {
   areaServed: LOCATIONS.map(l => l.name),
   aggregateRating: { '@type': 'AggregateRating', ratingValue: SITE.ratingNum, reviewCount: String(SITE.reviews) },
   priceRange: '€€',
+  sameAs: SITE.sameAs,
 };
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const crumbLd = crumbs => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: stripTags(c[0]), item: SITE.domain + c[1] })) });
@@ -639,10 +641,11 @@ const page = (url, opts) => out.push({ url, html: layout({ url, ...opts }) });
 {
   const body = fs.readFileSync(path.join(SRC, 'home.html'), 'utf8')
     .replace('{{PRICING}}', pricingSection())
-    .replace('{{CTA}}', ctaBand());
+    .replace('{{CTA}}', ctaBand())
+    .replaceAll('{{REVIEWS}}', String(SITE.reviews));
   page('/', {
-    title: 'Beste rijschool in Rhoon en Rotterdam | Rijles automaat en schakel, faalangst, spoedcursus en rijles in het Engels bij jou in de buurt | Rijschool 010',
-    desc: `Rijles in automaat en schakel in Rhoon, Rotterdam en omgeving. Sinds ${SITE.since}, specialist in faalangst en ${SITE.rating} sterren op Google. Plan je gratis proefles.`,
+    title: 'Rijschool Rhoon | Rijles in automaat en schakel | Rijschool 010',
+    desc: `Rijschool in Rhoon voor rijles in automaat en schakel, ook in Rotterdam-Zuid. Sinds ${SITE.since}, specialist in faalangst en ${SITE.rating} sterren op Google. Plan je gratis proefles.`,
     body,
   });
 }
@@ -751,7 +754,7 @@ for (const l of LOCATIONS) {
 </section>
 ${faqHtml(faq)}
 ${ctaBand({ title: `Rijles in ${l.name}?`, text: `Plan je proefles van 45 minuten. We halen je op in ${l.name}. Bij elk pakket is de proefles gratis en zit je examen erbij.` })}`;
-  page(`/rijschool-${l.slug}/`, { title: `Beste rijschool in ${l.name} | Rijles automaat en schakel, faalangst en spoedcursus in ${l.name} en omgeving | Rijschool 010`, desc: `Rijles in ${l.name} bij Rijschool 010: automaat en schakel, lessen van 90 minuten, specialist in faalangst. Pakket met examen inbegrepen.`, body, crumbs, faq });
+  page(`/rijschool-${l.slug}/`, { title: l.slug === 'rhoon' ? 'Rijles in Rhoon | Lesroutes, automaat en schakel | Rijschool 010' : `Rijschool ${l.name} | Rijles in automaat en schakel | Rijschool 010`, desc: `Rijles in ${l.name} bij Rijschool 010: automaat en schakel, lessen van 90 minuten, specialist in faalangst. Pakket met examen inbegrepen.`, body, crumbs, faq });
 }
 
 // Tarieven
@@ -944,7 +947,7 @@ ${ctaBand()}`;
   </div>
 </section>
 ${ctaBand({ title: 'Woon je in ons werkgebied?', text: 'Plan je proefles. We halen je op bij huis, school, werk of het station.' })}`;
-  page('/werkgebied/', { title: 'Werkgebied: rijles in Rhoon, Rotterdam en omgeving | Rijschool 010', desc: 'Rijschool 010 geeft rijles in Rhoon, Rotterdam, Barendrecht, Schiedam, Vlaardingen, Maassluis en Maasland.', body, crumbs });
+  page('/werkgebied/', { title: 'Werkgebied: rijles in Rotterdam-Zuid en omgeving | Rijschool 010', desc: 'Rijschool 010 geeft rijles in Rhoon, Rotterdam, Barendrecht, Schiedam, Vlaardingen, Maassluis en Maasland.', body, crumbs });
 }
 
 // FAQ
