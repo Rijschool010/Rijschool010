@@ -136,7 +136,7 @@ const SERVICES = [
     signalsTitle: 'Herken je dit?',
     signals: ['In de les rijd je goed, maar het examen maakt je onzeker', 'Je bent eerder gezakt door de zenuwen', 'Je stelt je examen steeds uit omdat het spannend voelt'],
     krijgt: [
-      ['Een rustige, positieve instructeur', 'Geen geschreeuw of zuchten. Wel duidelijke uitleg en vertrouwen.'],
+      ['Een instructrice die je vertrouwen geeft', 'Geen geschreeuw of zuchten. Wel duidelijke uitleg en vertrouwen.'],
       ['Examen oefenen tot het vertrouwd voelt', 'We rijden examenroutes en doen proefexamens, zodat niets nieuw is op de dag zelf.'],
       ['Faalangstexamen bespreken', 'We kijken samen of een faalangstexamen bij het CBR iets voor je is.'],
       ['Jouw tempo', 'We gaan pas een stap verder als jij er klaar voor bent.'],
@@ -163,7 +163,7 @@ const SERVICES = [
     signals: ['Je hebt een rijbewijs maar durft niet meer alleen te rijden', 'Snelwegen, invoegen of drukke kruispunten vermijd je liever', 'Na een nare ervaring voelt rijden niet meer veilig'],
     krijgt: [
       ['Starten in je comfortzone', 'Eerst rustige wegen en vaste routes, zodat het rijden weer vertrouwd wordt.'],
-      ['Dubbele bediening', 'De instructeur kan altijd ingrijpen. Dat geeft rust.'],
+      ['Dubbele bediening', 'De instructrice kan altijd ingrijpen. Dat geeft rust.'],
       ['Gericht oefenen', 'Snelweg, invoegen of de stad: we werken naar precies die situatie toe.'],
       ['Geduld en eerlijkheid', 'Je hoort wat goed gaat en wat nog beter kan, zonder oordeel.'],
     ],
@@ -282,7 +282,7 @@ const SERVICES = [
     short: '45 minuten kennismaken, gratis bij een pakket.',
     title: 'Gratis proefles van 45 minuten',
     h1: 'Gratis proefles. <span class="grad-text">45 minuten kennismaken.</span>',
-    intro: 'Maak kennis met je instructeur en de lesauto. Na de proefles weet je waar je staat en hoeveel lessen we adviseren. Bij elk pakket is de proefles gratis.',
+    intro: 'Maak kennis met je instructrice en de lesauto. Na de proefles weet je waar je staat en hoeveel lessen we adviseren. Bij elk pakket is de proefles gratis.',
     about: [
       'In de proefles van 45 minuten rijd je meteen zelf. We kijken wat je al kunt, hoe je reageert in het verkeer en waar je je nog onzeker over voelt. Heb je nog nooit gereden? Dan beginnen we rustig met de basis.',
       'Na afloop krijg je een eerlijk advies over het aantal lessen, en of automaat of schakel beter bij je past. Na het inplannen krijg je een Tikkie-betaalverzoek. Zodra dat binnen 24 uur betaald is, staat je afspraak vast. Kies je daarna voor een pakket, dan is de proefles gratis.',
@@ -292,13 +292,13 @@ const SERVICES = [
     krijgt: [
       ['45 minuten zelf rijden', 'Geen praatje vooraf van een half uur, je gaat gewoon de weg op.'],
       ['Eerlijk advies', 'Over het aantal lessen en automaat of schakel.'],
-      ['Kies je instructeur', 'Ook de proefles kan met onze vrouwelijke instructrice.'],
+      ['Les van een vrouw', 'De proefles krijg je van onze instructrice. Zo weet je meteen of het klikt.'],
       ['Gratis bij een pakket', 'Kies je voor een pakket, dan betaal je de proefles niet.'],
     ],
     faq: [
       ['Hoe bevestig ik mijn proefles?', 'Na het inplannen krijg je een Tikkie-betaalverzoek. Zodra dat binnen 24 uur betaald is, staat je afspraak vast.'],
       ['Kan de proefles in een automaat of schakelauto?', 'Ja. Je kiest bij je aanmelding in welke auto je de proefles wilt doen.'],
-      ['Kan de proefles met de vrouwelijke instructrice?', 'Ja, geef dat aan in het aanmeldformulier.'],
+      ['Van wie krijg ik de proefles?', 'Van onze instructrice. Bij haar rijd je ook al je lessen daarna.'],
     ],
     related: ['tarieven', 'rijles-automaat', 'instructrice'],
   },
@@ -495,7 +495,7 @@ function pricingSection({ cls = '', heading = true } = {}) {
         <div class="lbl">🎁 Proefles</div>
         <div class="amt">Gratis<small> bij elk pakket</small></div>
         <span class="dur">⏱ 45 minuten</span>
-        <p>Maak kennis met je instructeur en de auto. We kijken wat je al kunt en geven een eerlijk advies. Zonder pakket kost de proefles ${eur(PRICE.proef)}.</p>
+        <p>Maak kennis met je instructrice en de auto. We kijken wat je al kunt en geven een eerlijk advies. Zonder pakket kost de proefles ${eur(PRICE.proef)}.</p>
       </div>
     </div>
     <div class="pack-grid">
@@ -545,9 +545,6 @@ ${vraag ? `      <form id="form" novalidate data-key="${SITE.web3formsKey}">
         <div class="f"><label for="plaats">Postcode en woonplaats *</label><input id="plaats" name="plaats" required autocomplete="postal-code"></div>
         <div class="f full"><label>Ik wil les in een *</label>
           <div class="seg"><label><input type="radio" name="auto" value="Automaat" checked><span>Automaat</span></label><label><input type="radio" name="auto" value="Schakel"><span>Schakel</span></label></div>
-        </div>
-        <div class="f full"><label>Instructeur</label>
-          <div class="seg pinkseg"><label><input type="radio" name="instr" value="Geen voorkeur" checked><span>Geen voorkeur</span></label><label><input type="radio" name="instr" value="Vrouwelijke instructrice" id="pickLady"><span>Vrouwelijke instructrice</span></label></div>
         </div>
         <div class="f"><label for="pakket">Pakket</label><select id="pakket" name="pakket"><option value="onbekend">Weet ik nog niet</option>${PACKS.map(p => `<option value="${p.id}">${p.name}: ${p.lessen} lessen, ${eur(p.prijs)}</option>`).join('')}<option value="los">Losse lessen</option></select></div>
         <div class="f"><label for="theorie">Heb je je theorie al? *</label><select id="theorie" name="theorie"><option>Ja</option><option>Nee, nog niet</option><option>Ik heb al een rijbewijs (opfris)</option></select></div>
@@ -715,7 +712,7 @@ for (const l of LOCATIONS) {
   const faq = [
     [`Geven jullie rijles in ${l.name}?`, `Ja. We halen je op in ${l.name}: thuis, op school, op je werk of bij het station.`],
     [`Wat kost rijles in ${l.name}?`, `Een losse les van 45 minuten kost ${eur(PRICE.les)}. In een pakket rijd je lessen van 90 minuten voor ${eur(PRICE.pakLes)} per les en is je praktijkexamen inbegrepen.`],
-    [`Kan ik in ${l.name} les krijgen van een vrouwelijke instructrice?`, 'Ja. Geef het aan bij je aanmelding, dan plannen we je lessen met haar in.'],
+    [`Kan ik in ${l.name} les krijgen van een vrouwelijke instructrice?`, 'Ja. Bij Rijschool 010 krijg je altijd les van onze instructrice.'],
     ['Geven jullie les in een automaat en een schakelauto?', 'Ja, je kiest zelf. Het tarief is voor beide hetzelfde.'],
   ];
   const body = `${pageHero({
@@ -814,7 +811,7 @@ ${ctaBand()}`;
 {
   const crumbs = [['Home', '/'], ['Vrouwelijke instructrice', '/instructrice/']];
   const faq = [
-    ['Kan ik les krijgen van een vrouwelijke instructrice?', 'Ja. Kies bij je aanmelding voor de vrouwelijke instructrice, dan plannen we je proefles en lessen met haar in.'],
+    ['Kan ik les krijgen van een vrouwelijke instructrice?', 'Ja. Bij Rijschool 010 krijg je je proefles en al je lessen van onze instructrice.'],
     ['Is ze niet te streng?', 'Ze is direct en ze legt de lat hoog. Maar ze staat aan jouw kant: ze wil dat je slaagt, en dat merk je in elke les.'],
     ['Kost les bij haar meer?', `Nee. Je betaalt hetzelfde tarief: ${eur(PRICE.les)} per losse les van 45 minuten, of ${eur(PRICE.pakLes)} per les in een pakket met examen inbegrepen.`],
     ['Kan de proefles ook met haar?', 'Ja. Zo merk je meteen of haar aanpak bij je past.'],
@@ -879,7 +876,7 @@ ${ctaBand({ title: 'Durf jij het aan?', text: 'Plan je proefles met onze instruc
       <span class="eyebrow rv">Ons verhaal</span>
       <h2 class="h2 rv">Rustig leren rijden,<br><span class="grad-text">met een plan.</span></h2>
       <p class="rv">Bij Rijschool 010 draait het om één ding: dat je met een goed gevoel en goed voorbereid je examen doet. Daarom rijd je in een pakket lessen van 90 minuten, werken we met een plan per les en rijd je altijd privé. Je haalt niemand op en brengt niemand thuis.</p>
-      <p class="rv">Veel van onze leerlingen kwamen bij ons na een eerdere teleurstelling, of omdat ze het rijden spannend vonden. Precies daar zijn we goed in. Rustig waar het moet, direct waar het kan. Je kunt kiezen voor les van onze vrouwelijke instructrice, en de lessen kunnen ook in het Engels.</p>
+      <p class="rv">Veel van onze leerlingen kwamen bij ons na een eerdere teleurstelling, of omdat ze het rijden spannend vonden. Precies daar zijn we goed in. Rustig waar het moet, direct waar het kan. Rijschool 010 wordt geleid door een vrouw en je krijgt les van onze instructrice. De lessen kunnen ook in het Engels.</p>
     </div>
     <aside class="signals rv r">
       <h3>Rijschool 010 in het kort</h3>
@@ -959,7 +956,7 @@ ${ctaBand({ title: 'Woon je in ons werkgebied?', text: 'Plan je proefles. We hal
     ['Is het examen echt inbegrepen?', 'Ja. Bij elk pakket is je praktijkexamen bij het CBR inbegrepen.'],
     ['Hoe lang duurt een les?', 'Een losse les duurt 45 minuten. In een pakket rijd je lessen van 90 minuten, zodat je per les meer leert.'],
     ['Hoe bevestig ik mijn proefles of rijles?', 'Na het inplannen krijg je een Tikkie-betaalverzoek. Zodra dat binnen 24 uur betaald is, staat je afspraak vast.'],
-    ['Kan ik les krijgen van een vrouwelijke instructrice?', 'Ja. Geef het aan bij je aanmelding.'],
+    ['Kan ik les krijgen van een vrouwelijke instructrice?', 'Ja. Bij Rijschool 010 krijg je altijd les van onze instructrice.'],
     ['Ik heb faalangst. Kan ik bij jullie terecht?', 'Zeker. Begeleiding bij faalangst en rijangst is onze specialiteit.'],
     ['Vanaf welke leeftijd kan ik beginnen?', 'Vanaf 16,5 jaar. Op je 17e kun je praktijkexamen doen.'],
     ['Geven jullie ook les in het weekend?', 'Op zaterdag wel. We geven les van maandag t/m zaterdag, op zondag zijn we gesloten.'],
