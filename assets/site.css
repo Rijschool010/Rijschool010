@@ -699,3 +699,9 @@ footer{margin-top:0}
 @media (max-width:640px){.brand-band{margin:60px 16px 0;padding:46px 16px 44px;border-radius:24px}.brand-band .bb-pills a{font-size:.85rem;padding:8px 14px}
   .hero::before,.page-hero::before{opacity:.3;background-size:auto 80%,auto 80%}}
 .hero h1{font-size:clamp(2.4rem,5.2vw,4.6rem)}
+
+/* ---------- knoppen: vierkant met afgeronde hoekjes (hoekmaat op 1 plek) ---------- */
+:root{--btn-r:16px}
+.btn,.nav ul a,.dd>button,.chip,.brand-band .bb-pills a,.burger,.mobile-menu .mm-close,.lightbox button{border-radius:var(--btn-r)}
+.wa-fab,.wa-fab::before{border-radius:20px}
+.nav .bar{border-radius:24px}
