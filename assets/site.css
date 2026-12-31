@@ -707,3 +707,6 @@ footer{margin-top:0}
 .nav .bar{border-radius:24px}
 
 .mail-err{margin:8px 0 0;font-size:.88rem;color:#ff8ac4}
+.mail-tip{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.mail-tip button{padding:4px 0;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.f{align-content:start}

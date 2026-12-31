@@ -154,6 +154,31 @@
       });
   });
 
+  // hint bij bekende typefouten in het e-maildomein (houdt versturen niet tegen)
+  if(form&&form.elements.mail){(function(){
+    var fix={},f=form.elements.mail,timer;
+    var typos={'gmail.com':'gmial.com gmal.com gmai.com gmil.com gamil.com gnail.com gmaill.com gmail.con gmail.co gmail.cm gmail.nl gmail.comm',
+      'hotmail.com':'hotmial.com hotmal.com hotmai.com hotmil.com hotnail.com hormail.com homail.com hotmaill.com hotmail.con hotmail.co hotmail.cm',
+      'hotmail.nl':'hotmial.nl hotmal.nl hotmai.nl hotmil.nl',
+      'outlook.com':'outlok.com outloo.com outook.com oulook.com outlook.con outlook.co',
+      'live.nl':'lvie.nl liv.nl','icloud.com':'iclod.com icoud.com icloud.con icloud.co icloud.nl',
+      'yahoo.com':'yaho.com yahooo.com yahoo.con','ziggo.nl':'zigo.nl ziggo.com','kpnmail.nl':'kpnmail.com kpmail.nl'};
+    Object.keys(typos).forEach(function(k){typos[k].split(' ').forEach(function(t){fix[t]=k})});
+    function clear(){var t=form.querySelector('.mail-tip');if(t)t.parentNode.removeChild(t)}
+    function check(){
+      clear();
+      var v=f.value.trim(),i=v.lastIndexOf('@'),d=v.slice(i+1).toLowerCase();
+      if(i<1||!Object.prototype.hasOwnProperty.call(fix,d))return;
+      var good=v.slice(0,i+1)+fix[d],t=document.createElement('p'),b=document.createElement('button');
+      t.className='mail-tip';t.setAttribute('role','status');t.appendChild(document.createTextNode('Bedoel je '));
+      b.type='button';b.textContent=good;
+      b.addEventListener('click',function(){f.value=good;clear();var e=form.querySelector('.mail-err');if(e)e.parentNode.removeChild(e);f.style.borderColor='';f.removeAttribute('aria-invalid');f.focus()});
+      t.appendChild(b);t.appendChild(document.createTextNode('?'));
+      f.insertAdjacentElement('afterend',t);
+    }
+    f.addEventListener('input',function(){clearTimeout(timer);clear();timer=setTimeout(check,500)});
+  })()}
+
   // hero flakes (blue/pink particles)
   var cv=$('#flakes');
   if(cv&&!reduce){
