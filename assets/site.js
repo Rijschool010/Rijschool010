@@ -120,6 +120,21 @@
     e.preventDefault();
     var bad=null;$$('[required]',form).forEach(function(i){i.style.borderColor='';if(!i.value.trim()){i.style.borderColor='var(--pink)';bad=bad||i}});
     if(bad){bad.focus();return}
+    // e-mail: geldig als hij is ingevuld, verplicht bij contactkeuze "E-mail"
+    var mail=form.elements.mail,via=form.elements.contactvia,me=form.querySelector('.mail-err');
+    if(me)me.parentNode.removeChild(me);
+    if(mail){
+      mail.style.borderColor='';mail.removeAttribute('aria-invalid');mail.removeAttribute('aria-describedby');
+      var mv=mail.value.trim(),msg='';
+      if(mv&&!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(mv))msg='Dit e-mailadres klopt niet. Kijk het even na.';
+      else if(!mv&&via&&via.value==='E-mail')msg='Vul je e-mailadres in, dan kunnen we je mailen.';
+      if(msg){
+        me=document.createElement('p');me.className='mail-err';me.id='mail-err';me.setAttribute('role','alert');me.textContent=msg;
+        mail.insertAdjacentElement('afterend',me);
+        mail.style.borderColor='var(--pink)';mail.setAttribute('aria-invalid','true');mail.setAttribute('aria-describedby','mail-err');
+        mail.focus();return;
+      }
+    }
     var key=form.getAttribute('data-key');
     if(!key){location.href='/bedankt/';return}
     var btn=form.querySelector('button[type=submit]'),txt=btn.innerHTML,old=form.querySelector('.form-err');
